@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tlias智能学习辅助系统</title>
+  <link rel="stylesheet" type="text/css" href="css/main.css">
+</head>
+
+<body>
+  <div id="container">
+    <!-- 顶部导航栏 -->
+    <div class="navbar">
+      <h1>Tlias智能学习辅助系统</h1>
+      <a href="#">退出登录</a>
+    </div>
+    <!-- 搜索表单区域 -->
+    <form class="search-form">
+      <label for="name">姓名：</label>
+      <input type="text" id="name" name="name" v-model="searchForm.name" placeholder="请输入姓名">
+
+      <label for="gender">性别：</label>
+      <select id="gender" name="gender" v-model="searchForm.gender">
+        <option value=""></option>
+        <option value="1">男</option>
+        <option value="2">女</option>
+      </select>
+
+      <label for="position">职位：</label>
+      <select id="position" name="position" v-model="searchForm.job">
+        <option value=""></option>
+        <option value="1">班主任</option>
+        <option value="2">讲师</option>
+        <option value="3">学工主管</option>
+        <option value="4">教研主管</option>
+        <option value="5">咨询师</option>
+      </select>
+
+      <button type="button" @click="search">查询</button>
+      <button type="button" v-on:click="clear">清空</button>
+    </form>
+    <!-- 表格展示区 -->
+    <table>
+      <thead>
+        <tr>
+          <th>序号</th>
+          <th>姓名</th>
+          <th>性别</th>
+          <th>头像</th>
+          <th>职位</th>
+          <th>入职日期</th>
+          <th>最后操作时间</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="(e, index) in empList" :key="e.id">
+          <td>{{index + 1}}</td>
+          <td>{{e.name}}</td>
+          <td>{{e.gender == 1?'男' : '女'}}</td>
+          <td><img class="avatar" :src="e.image" :alt="e.name"></td>
+          <td>
+            <span v-if="e.job == 1">班主任</span>
+            <span v-else-if="e.job == 2">讲师</span>
+            <span v-else-if="e.job == 3">学工主管</span>
+            <span v-else-if="e.job == 4">教研主管</span>
+            <span v-else-if="e.job == 5">咨询师</span>
+            <span v-else>其他</span>
+          </td>
+          <td>{{e.entrydate}}</td>
+          <td>{{e.updatetime}}</td>
+          <td class="action-buttons">
+            <button type="button">编辑</button>
+            <button type="button">删除</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- 页脚版权区域 -->
+    <footer class="footer">
+      <p>江苏传智播客教育股份有限公司</p>
+      <p>版权所有 Copyright 2006-2024 All Rights Reserved</p>
+    </footer>
+  </div>
+  <script type="module">
+    import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
+    createApp({
+      data() {
+        return {
+          searchForm: {
+            name: '',
+            gender: '',
+            job: ''
+          },
+          empList: [
+            {
+              "id": 1,
+              "name": "谢逊",
+              "image": "images/1.png",
+              "gender": "1",
+              "job": "1",
+              "entrydate": "2023-06-09",
+              "updatetime": "2024-09-30T14:59:38"
+            },
+            {
+              "id": 1,
+              "name": "谢逊",
+              "image": "images/2.png",
+              "gender": "2",
+              "job": "2",
+              "entrydate": "2023-06-09",
+              "updatetime": "2024-09-30T14:59:38"
+            },
+            {
+              "id": 1,
+              "name": "谢逊",
+              "image": "images/3.png",
+              "gender": "1",
+              "job": "3",
+              "entrydate": "2023-06-09",
+              "updatetime": "2024-09-30T14:59:38"
+            }
+          ]
+        }
+      },
+      methods: {
+        search() {
+          console.log(this.searchForm);
+        },
+        clear() {
+          this.searchForm = { name: '', gender: '', job: '' }
+        }
+      },
+    }).mount('#container')
+  </script>
+</body>
+
+</html>
