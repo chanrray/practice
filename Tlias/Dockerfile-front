@@ -1,0 +1,15 @@
+FROM nginx:latest as builder
+
+WORKDIR /usr/share/nginx/html/
+
+COPY front.tar.gz /tmp
+
+RUN tar -xzf /tmp/front.tar.gz -C ./ --strip-components=1
+
+FROM nginx:latest
+
+COPY --from=builder ./ ./
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]
