@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <title>Tlias智能学习辅助系统</title>
-  <link rel="stylesheet" type="text/css" href="css/main.css">
+  <link rel="stylesheet" type="text/css" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 
 <body>
@@ -82,57 +83,6 @@
       <p>版权所有 Copyright 2006-2024 All Rights Reserved</p>
     </footer>
   </div>
-  <script type="module">
-    import { createApp } from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js';
-    createApp({
-      data() {
-        return {
-          searchForm: {
-            name: '',
-            gender: '',
-            job: ''
-          },
-          empList: [
-            {
-              "id": 1,
-              "name": "谢逊",
-              "image": "images/1.png",
-              "gender": "1",
-              "job": "1",
-              "entrydate": "2023-06-09",
-              "updatetime": "2024-09-30T14:59:38"
-            },
-            {
-              "id": 1,
-              "name": "谢逊",
-              "image": "images/2.png",
-              "gender": "2",
-              "job": "2",
-              "entrydate": "2023-06-09",
-              "updatetime": "2024-09-30T14:59:38"
-            },
-            {
-              "id": 1,
-              "name": "谢逊",
-              "image": "images/3.png",
-              "gender": "1",
-              "job": "3",
-              "entrydate": "2023-06-09",
-              "updatetime": "2024-09-30T14:59:38"
-            }
-          ]
-        }
-      },
-      methods: {
-        search() {
-          console.log(this.searchForm);
-        },
-        clear() {
-          this.searchForm = { name: '', gender: '', job: '' }
-        }
-      },
-    }).mount('#container')
-  </script>
 </body>
 
 </html>
