@@ -23,6 +23,13 @@ public class DeptController {
         return Result.success(deptList);
     }
 
+    @GetMapping("/{id}")
+    public Result getById(@PathVariable Integer id) {
+        log.info("根据ID查询部门：{}", id);
+        Dept dept = deptService.getById(id);
+        return Result.success(dept);
+    }
+
     @DeleteMapping
     public Result delete(Integer id) {
         log.info("根据ID删除部门：{}", id);
@@ -35,13 +42,6 @@ public class DeptController {
         log.info("新增部门：{}", dept);
         deptService.add(dept);
         return Result.success();
-    }
-
-    @GetMapping("/{id}")
-    public Result getById(@PathVariable Integer id) {
-        log.info("根据ID查询部门：{}", id);
-        Dept dept = deptService.getById(id);
-        return Result.success(dept);
     }
 
     @PutMapping

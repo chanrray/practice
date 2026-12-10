@@ -20,6 +20,11 @@ public class DeptServiceImpl implements DeptService {
     }
 
     @Override
+    public Dept getById(Integer id) {
+        return deptMapper.getById(id);
+    }
+
+    @Override
     public void deleteById(Integer id) {
         deptMapper.deleteById(id);
     }
@@ -29,11 +34,6 @@ public class DeptServiceImpl implements DeptService {
         dept.setCreateTime(LocalDateTime.now());
         dept.setUpdateTime(LocalDateTime.now());
         deptMapper.insert(dept);
-    }
-
-    @Override
-    public Dept getById(Integer id) {
-        return deptMapper.getById(id);
     }
 
     @Override

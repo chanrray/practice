@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 public class Dept {
     private Integer id;
     private String name;
+    //不返回纳秒
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private LocalDateTime createTime;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")

@@ -8,8 +8,9 @@ import java.time.LocalDate;
 public class EmpExpr {
     private Integer id;
     private Integer empId;
-    private LocalDate beginDate;
-    private LocalDate endDate;
     private String company;
     private String job;
+    //PGSQL Reserved Word:begin & end
+    private LocalDate beginDate;
+    private LocalDate endDate;
 }

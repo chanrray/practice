@@ -7,18 +7,18 @@ import java.util.List;
 
 @Mapper
 public interface DeptMapper {
-    @Select("select id,name,create_time,update_time from dept order by update_time desc")
+    @Select("SELECT id, name, create_time, update_time FROM dept ORDER BY update_time DESC")
     List<Dept> findAll();
 
-    @Delete("delete from dept where id = #{id}")
-    void deleteById(Integer id);
-
-    @Insert("insert into dept(name,create_time,update_time) values(#{name},#{createTime},#{updateTime})")
-    void insert(Dept dept);
-
-    @Select("select id,name,create_time,update_time from dept where id = #{id}")
+    @Select("SELECT id, name, create_time, update_time FROM dept WHERE id = #{id}")
     Dept getById(Integer id);
 
-    @Update("update dept set name = #{name} , update_time = #{updateTime} where id = #{id}")
+    @Delete("DELETE FROM dept WHERE id = #{id}")
+    void deleteById(Integer id);
+
+    @Insert("INSERT INTO dept(name, create_time, update_time) VALUES (#{name}, #{createTime}, #{updateTime})")
+    void insert(Dept dept);
+
+    @Update("UPDATE dept SET name = #{name}, update_time = #{updateTime} WHERE id = #{id}")
     void update(Dept dept);
 }

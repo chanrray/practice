@@ -99,3 +99,7 @@ COMMENT ON COLUMN emp_expr.job        IS '职位';
 COMMENT ON COLUMN emp_expr.emp_id     IS '关联的员工id';
 
 CREATE INDEX idx_emp_expr_emp_id ON emp_expr (emp_id);
+
+--序列id重置为0
+SELECT pg_get_serial_sequence('emp_expr', 'id');
+ALTER SEQUENCE public.emp_expr_id_seq RESTART WITH 1;
