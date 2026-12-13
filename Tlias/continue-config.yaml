@@ -1,0 +1,27 @@
+name: Local Assistant
+version: 1.0.0
+schema: v1
+models:
+  - name: DeepSeek
+    provider: deepseek
+    model: deepseek-chat
+    apiKey: ******
+    apiBase: https://api.deepseek.com
+    roles:
+      - chat
+      - edit
+      - apply
+      - summarize
+      - autocomplete
+    contextLength: 128000
+    defaultCompletionOptions:
+      temperature: 0.0
+      maxTokens: 256
+context:
+  - provider: code
+  - provider: docs
+  - provider: diff
+  - provider: terminal
+  - provider: problems
+  - provider: folder
+  - provider: codebase
