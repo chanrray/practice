@@ -1,0 +1,2059 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "tlias 接口文档",
+    "description": "Tlias 智能学习辅助系统 API 文档",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "本地开发环境"
+    }
+  ],
+  "tags": [
+    {
+      "name": "部门管理"
+    },
+    {
+      "name": "员工管理"
+    },
+    {
+      "name": "班级管理"
+    },
+    {
+      "name": "学员管理"
+    },
+    {
+      "name": "数据统计"
+    },
+    {
+      "name": "其他接口"
+    }
+  ],
+  "security": [
+    {
+      "tokenAuth": []
+    }
+  ],
+  "paths": {
+    "/depts": {
+      "get": {
+        "tags": [
+          "部门管理"
+        ],
+        "summary": "部门列表查询",
+        "description": "该接口用于部门列表数据查询",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeptListResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "部门管理"
+        ],
+        "summary": "添加部门",
+        "description": "该接口用于添加部门数据",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeptInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "部门管理"
+        ],
+        "summary": "修改部门",
+        "description": "该接口用于修改部门数据",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeptUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "部门管理"
+        ],
+        "summary": "删除部门",
+        "description": "该接口用于根据ID删除部门数据",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "description": "部门ID",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/depts/{id}": {
+      "get": {
+        "tags": [
+          "部门管理"
+        ],
+        "summary": "根据ID查询部门",
+        "description": "该接口用于根据ID查询部门数据",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "部门ID",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeptResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/emps": {
+      "get": {
+        "tags": [
+          "员工管理"
+        ],
+        "summary": "员工列表查询",
+        "description": "该接口用于员工列表数据的条件分页查询",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "description": "姓名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gender",
+            "in": "query",
+            "required": false,
+            "description": "性别，1男，2女",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "name": "begin",
+            "in": "query",
+            "required": false,
+            "description": "范围匹配的开始时间（入职日期）",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "description": "范围匹配的结束时间（入职日期）",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmpPageResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "员工管理"
+        ],
+        "summary": "添加员工",
+        "description": "该接口用于添加员工的信息",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmpInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "员工管理"
+        ],
+        "summary": "修改员工",
+        "description": "该接口用于修改员工的数据信息",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmpUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "员工管理"
+        ],
+        "summary": "删除员工",
+        "description": "该接口用于批量删除员工的数据信息",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": true,
+            "description": "员工的id数组，示例：1,2,3",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "style": "form",
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/emps/{id}": {
+      "get": {
+        "tags": [
+          "员工管理"
+        ],
+        "summary": "根据ID查询员工",
+        "description": "该接口用于根据主键ID查询员工的信息",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "员工ID",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmpResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/emps/list": {
+      "get": {
+        "tags": [
+          "员工管理"
+        ],
+        "summary": "查询全部员工",
+        "description": "该接口用于查询全部员工信息",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmpListResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/clazzs": {
+      "get": {
+        "tags": [
+          "班级管理"
+        ],
+        "summary": "班级列表查询",
+        "description": "该接口用于班级列表数据的条件分页查询",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "description": "班级名称",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "begin",
+            "in": "query",
+            "required": false,
+            "description": "范围匹配的开始时间（结课时间）",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "description": "范围匹配的结束时间（结课时间）",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClazzPageResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "班级管理"
+        ],
+        "summary": "添加班级",
+        "description": "该接口用于添加班级信息",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClazzInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "班级管理"
+        ],
+        "summary": "修改班级",
+        "description": "该接口用于修改班级的数据信息",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClazzUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/clazzs/{id}": {
+      "get": {
+        "tags": [
+          "班级管理"
+        ],
+        "summary": "根据ID查询班级",
+        "description": "该接口用于根据主键ID查询班级的信息",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "班级ID",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClazzResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "班级管理"
+        ],
+        "summary": "删除班级",
+        "description": "该接口用于删除班级信息",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "班级ID",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/clazzs/list": {
+      "get": {
+        "tags": [
+          "班级管理"
+        ],
+        "summary": "查询所有班级",
+        "description": "该接口用于查询所有班级信息",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClazzListResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/students": {
+      "get": {
+        "tags": [
+          "学员管理"
+        ],
+        "summary": "学员列表查询",
+        "description": "该接口用于学员列表数据的条件分页查询",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "description": "学员姓名",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "degree",
+            "in": "query",
+            "required": false,
+            "description": "学历（1初中,2高中,3大专,4本科,5硕士,6博士）",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          {
+            "name": "clazzId",
+            "in": "query",
+            "required": false,
+            "description": "班级ID",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentPageResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "学员管理"
+        ],
+        "summary": "添加学员",
+        "description": "该接口用于添加学员信息",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "学员管理"
+        ],
+        "summary": "修改学员",
+        "description": "该接口用于修改学员的数据信息",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudentUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/students/{id}": {
+      "get": {
+        "tags": [
+          "学员管理"
+        ],
+        "summary": "根据ID查询学员",
+        "description": "该接口用于根据主键ID查询学员的信息",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "学员ID",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentResult"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "学员管理"
+        ],
+        "summary": "批量删除学员",
+        "description": "该接口用于批量删除学员信息，路径参数为逗号分隔的学员ID数组",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "学员ID数组，示例：1,2,3",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "style": "simple",
+            "explode": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/students/violation/{id}/{score}": {
+      "put": {
+        "tags": [
+          "学员管理"
+        ],
+        "summary": "违纪处理",
+        "description": "该接口用于修改学员的违纪信息",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "学员ID",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "score",
+            "in": "path",
+            "required": true,
+            "description": "扣除分数",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimpleResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/report/empGenderData": {
+      "get": {
+        "tags": [
+          "数据统计"
+        ],
+        "summary": "员工性别统计",
+        "description": "统计员工性别信息",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenderStatResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/report/empJobData": {
+      "get": {
+        "tags": [
+          "数据统计"
+        ],
+        "summary": "员工职位人数统计",
+        "description": "统计各个职位的员工人数",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/report/studentDegreeData": {
+      "get": {
+        "tags": [
+          "数据统计"
+        ],
+        "summary": "学员学历统计",
+        "description": "统计学员的学历信息",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DegreeStatResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/report/studentCountData": {
+      "get": {
+        "tags": [
+          "数据统计"
+        ],
+        "summary": "班级人数统计",
+        "description": "统计每一个班级的人数",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudentCountStatResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/log/page": {
+      "get": {
+        "tags": [
+          "数据统计"
+        ],
+        "summary": "日志列表查询",
+        "description": "该接口用于日志信息的分页查询",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Page"
+          },
+          {
+            "$ref": "#/components/parameters/PageSize"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LogPageResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/login": {
+      "post": {
+        "tags": [
+          "其他接口"
+        ],
+        "summary": "登录",
+        "description": "员工登录Tlias智能学习辅助系统，登录成功后系统下发JWT令牌",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/upload": {
+      "post": {
+        "tags": [
+          "其他接口"
+        ],
+        "summary": "文件上传",
+        "description": "上传图片接口",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "tokenAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "token"
+      }
+    },
+    "parameters": {
+      "Page": {
+        "name": "page",
+        "in": "query",
+        "required": true,
+        "description": "分页查询的页码，如果未指定，默认为1",
+        "schema": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1
+        }
+      },
+      "PageSize": {
+        "name": "pageSize",
+        "in": "query",
+        "required": true,
+        "description": "分页查询的每页记录数，如果未指定，默认为10",
+        "schema": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1
+        }
+      }
+    },
+    "schemas": {
+      "ResultBase": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "响应码，1 代表成功，0 代表失败"
+          },
+          "msg": {
+            "type": "string",
+            "nullable": true,
+            "description": "提示信息"
+          }
+        }
+      },
+      "SimpleResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "nullable": true,
+                "description": "返回的数据"
+              }
+            }
+          }
+        ]
+      },
+      "Dept": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string",
+            "description": "部门名称"
+          },
+          "createTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "DeptInput": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "部门名称"
+          }
+        }
+      },
+      "DeptUpdate": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "部门ID"
+          },
+          "name": {
+            "type": "string",
+            "description": "部门名称"
+          }
+        }
+      },
+      "DeptListResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Dept"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "DeptResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/Dept"
+              }
+            }
+          }
+        ]
+      },
+      "EmpExpr": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "company": {
+            "type": "string",
+            "description": "所在公司"
+          },
+          "job": {
+            "type": "string",
+            "description": "职位"
+          },
+          "begin": {
+            "type": "string",
+            "description": "开始时间"
+          },
+          "end": {
+            "type": "string",
+            "description": "结束时间"
+          },
+          "empId": {
+            "type": "integer",
+            "description": "员工ID"
+          }
+        }
+      },
+      "Emp": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "username": {
+            "type": "string",
+            "description": "用户名"
+          },
+          "password": {
+            "type": "string",
+            "description": "密码"
+          },
+          "name": {
+            "type": "string",
+            "description": "姓名"
+          },
+          "gender": {
+            "type": "integer",
+            "description": "性别，1男，2女"
+          },
+          "image": {
+            "type": "string",
+            "description": "图像"
+          },
+          "job": {
+            "type": "integer",
+            "description": "职位，1班主任,2讲师,3学工主管,4教研主管,5咨询师"
+          },
+          "salary": {
+            "type": "number",
+            "description": "薪资"
+          },
+          "entryDate": {
+            "type": "string",
+            "description": "入职日期"
+          },
+          "deptId": {
+            "type": "integer",
+            "description": "部门ID"
+          },
+          "deptName": {
+            "type": "string",
+            "description": "部门名称"
+          },
+          "createTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "exprList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmpExpr"
+            }
+          }
+        }
+      },
+      "EmpBase": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "用户名"
+          },
+          "name": {
+            "type": "string",
+            "description": "姓名"
+          },
+          "gender": {
+            "type": "integer",
+            "description": "性别，1男，2女"
+          },
+          "image": {
+            "type": "string",
+            "description": "图像"
+          },
+          "deptId": {
+            "type": "integer",
+            "description": "部门ID"
+          },
+          "entryDate": {
+            "type": "string",
+            "description": "入职日期"
+          },
+          "job": {
+            "type": "integer",
+            "description": "职位，1班主任,2讲师,3学工主管,4教研主管,5咨询师"
+          },
+          "salary": {
+            "type": "number",
+            "description": "薪资"
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
+          "exprList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EmpExpr"
+            }
+          }
+        }
+      },
+      "EmpInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EmpBase"
+          },
+          {
+            "type": "object",
+            "required": [
+              "username",
+              "name",
+              "gender"
+            ]
+          }
+        ]
+      },
+      "EmpUpdate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EmpBase"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "username",
+              "name",
+              "gender"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "员工ID"
+              }
+            }
+          }
+        ]
+      },
+      "EmpPageResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "required": [
+                  "total",
+                  "rows"
+                ],
+                "properties": {
+                  "total": {
+                    "type": "integer",
+                    "description": "总记录数"
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Emp"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "EmpResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/Emp"
+              }
+            }
+          }
+        ]
+      },
+      "EmpListResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Emp"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Clazz": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string",
+            "description": "班级名称"
+          },
+          "room": {
+            "type": "string",
+            "description": "班级教室"
+          },
+          "beginDate": {
+            "type": "string",
+            "description": "开课时间"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "结课时间"
+          },
+          "masterId": {
+            "type": "integer",
+            "description": "班主任（员工ID）"
+          },
+          "masterName": {
+            "type": "string",
+            "description": "班主任姓名"
+          },
+          "subject": {
+            "type": "integer",
+            "description": "学科，1java,2前端,3大数据,4Python,5Go,6嵌入式"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态（未开班、已开班、已结课）"
+          },
+          "createTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ClazzBase": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "班级名称"
+          },
+          "room": {
+            "type": "string",
+            "description": "班级教室"
+          },
+          "beginDate": {
+            "type": "string",
+            "description": "开课时间"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "结课时间"
+          },
+          "masterId": {
+            "type": "integer",
+            "description": "班主任（员工ID）"
+          },
+          "subject": {
+            "type": "integer",
+            "description": "学科，1java,2前端,3大数据,4Python,5Go,6嵌入式"
+          }
+        }
+      },
+      "ClazzInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ClazzBase"
+          },
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "room",
+              "beginDate",
+              "endDate",
+              "subject"
+            ]
+          }
+        ]
+      },
+      "ClazzUpdate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ClazzBase"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "room",
+              "beginDate",
+              "endDate",
+              "masterId"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "description": "班级ID"
+              }
+            }
+          }
+        ]
+      },
+      "ClazzPageResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "required": [
+                  "total",
+                  "rows"
+                ],
+                "properties": {
+                  "total": {
+                    "type": "integer",
+                    "description": "总记录数"
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Clazz"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ClazzResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/Clazz"
+              }
+            }
+          }
+        ]
+      },
+      "ClazzListResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Clazz"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Student": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string",
+            "description": "姓名"
+          },
+          "no": {
+            "type": "string",
+            "description": "学号"
+          },
+          "gender": {
+            "type": "integer",
+            "description": "性别，1男，2女"
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
+          "degree": {
+            "type": "integer",
+            "description": "学历（1初中,2高中,3大专,4本科,5硕士,6博士）"
+          },
+          "idCard": {
+            "type": "string",
+            "description": "身份证号"
+          },
+          "isCollege": {
+            "type": "integer",
+            "description": "是否是院校学生，1是，0否"
+          },
+          "address": {
+            "type": "string",
+            "description": "联系地址"
+          },
+          "graduationDate": {
+            "type": "string",
+            "description": "毕业时间"
+          },
+          "violationCount": {
+            "type": "integer",
+            "description": "违纪次数"
+          },
+          "violationScore": {
+            "type": "integer",
+            "description": "违纪扣分"
+          },
+          "clazzId": {
+            "type": "integer",
+            "description": "班级ID"
+          },
+          "clazzName": {
+            "type": "string",
+            "description": "班级名称"
+          },
+          "createTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updateTime": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "StudentBase": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "姓名"
+          },
+          "no": {
+            "type": "string",
+            "description": "学号"
+          },
+          "gender": {
+            "type": "integer",
+            "description": "性别，1男，2女"
+          },
+          "phone": {
+            "type": "string",
+            "description": "手机号"
+          },
+          "degree": {
+            "type": "integer",
+            "description": "学历（1初中,2高中,3大专,4本科,5硕士,6博士）"
+          },
+          "idCard": {
+            "type": "string",
+            "description": "身份证号"
+          },
+          "isCollege": {
+            "type": "integer",
+            "description": "是否是院校学生，1是，0否"
+          },
+          "address": {
+            "type": "string",
+            "description": "联系地址"
+          },
+          "graduationDate": {
+            "type": "string",
+            "description": "毕业时间"
+          },
+          "clazzId": {
+            "type": "integer",
+            "description": "班级ID"
+          }
+        }
+      },
+      "StudentInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/StudentBase"
+          },
+          {
+            "type": "object",
+            "required": [
+              "name",
+              "no",
+              "gender",
+              "phone",
+              "degree",
+              "clazzId"
+            ]
+          }
+        ]
+      },
+      "StudentUpdate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/StudentBase"
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "no",
+              "phone",
+              "gender",
+              "degree",
+              "violationCount",
+              "violationScore",
+              "clazzId"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "violationCount": {
+                "type": "integer",
+                "description": "违纪次数"
+              },
+              "violationScore": {
+                "type": "integer",
+                "description": "违纪扣分"
+              }
+            }
+          }
+        ]
+      },
+      "StudentPageResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "required": [
+                  "total",
+                  "rows"
+                ],
+                "properties": {
+                  "total": {
+                    "type": "integer",
+                    "description": "总记录数"
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Student"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "StudentResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/Student"
+              }
+            }
+          }
+        ]
+      },
+      "Log": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "operateEmpId": {
+            "type": "integer",
+            "description": "操作人ID"
+          },
+          "operateTime": {
+            "type": "string",
+            "format": "date-time",
+            "description": "操作时间"
+          },
+          "className": {
+            "type": "string",
+            "description": "类名"
+          },
+          "methodName": {
+            "type": "string",
+            "description": "方法名"
+          },
+          "methodParams": {
+            "type": "string",
+            "description": "方法请求参数"
+          },
+          "returnValue": {
+            "type": "string",
+            "description": "返回值"
+          },
+          "costTime": {
+            "type": "integer",
+            "description": "执行耗时，单位ms"
+          },
+          "operateEmpName": {
+            "type": "string",
+            "description": "操作人姓名"
+          }
+        }
+      },
+      "LogPageResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "required": [
+                  "total",
+                  "rows"
+                ],
+                "properties": {
+                  "total": {
+                    "type": "integer",
+                    "description": "总记录数"
+                  },
+                  "rows": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/Log"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "LoginInput": {
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "properties": {
+          "username": {
+            "type": "string",
+            "description": "用户名"
+          },
+          "password": {
+            "type": "string",
+            "description": "密码"
+          }
+        }
+      },
+      "LoginData": {
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "name",
+          "token"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "员工ID"
+          },
+          "username": {
+            "type": "string",
+            "description": "用户名"
+          },
+          "name": {
+            "type": "string",
+            "description": "姓名"
+          },
+          "token": {
+            "type": "string",
+            "description": "JWT令牌"
+          }
+        }
+      },
+      "LoginResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "$ref": "#/components/schemas/LoginData"
+              }
+            }
+          }
+        ]
+      },
+      "UploadResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "string",
+                "description": "上传图片的访问路径"
+              }
+            }
+          }
+        ]
+      },
+      "StatItem": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer"
+          }
+        }
+      },
+      "GenderStatResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/StatItem"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "JobStatResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "required": [
+                  "jobList",
+                  "dataList"
+                ],
+                "properties": {
+                  "jobList": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "职位列表"
+                  },
+                  "dataList": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "人数列表"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "DegreeStatResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/StatItem"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "StudentCountStatResult": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ResultBase"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "data": {
+                "type": "object",
+                "required": [
+                  "clazzList",
+                  "dataList"
+                ],
+                "properties": {
+                  "clazzList": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "班级列表"
+                  },
+                  "dataList": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "每一个班级的人数列表"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
