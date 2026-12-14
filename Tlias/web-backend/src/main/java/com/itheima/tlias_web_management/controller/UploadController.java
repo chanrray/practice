@@ -20,8 +20,9 @@ public class UploadController {
 
     @PostMapping("/upload")
     public Result upload(MultipartFile file) throws IOException {
-        log.info("文件上传：{}", file.getOriginalFilename());
-        String extensionName = Objects.requireNonNull(file.getOriginalFilename()).substring(file.getOriginalFilename().lastIndexOf("."));
+        String fileName = file.getOriginalFilename();
+        log.info("文件上传：{}", fileName);
+        String extensionName = Objects.requireNonNull(fileName).substring(fileName.lastIndexOf("."));
         String newFileName = UUID.randomUUID().toString() + extensionName;
         String url = ossS3Operator.upload(file.getBytes(), newFileName);
         return Result.success(url);

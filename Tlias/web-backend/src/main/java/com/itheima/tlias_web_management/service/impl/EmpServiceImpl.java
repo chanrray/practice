@@ -61,4 +61,13 @@ public class EmpServiceImpl implements EmpService {
         }
 
     }
+
+    @Transactional(rollbackFor = {Exception.class})
+    @Override
+    public void delete(List<Integer> ids) {
+        //批量删除员工信息
+        empMapper.deleteByIds(ids);
+        //批量删除员工经历信息
+        empExprMapper.deleteByEmpIds(ids);
+    }
 }

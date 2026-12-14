@@ -21,4 +21,11 @@
         </where>
         ORDER BY e.update_time DESC
     </select>
+    <delete id="deleteByIds">
+        DELETE FROM emp
+        WHERE id IN
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
 </mapper>

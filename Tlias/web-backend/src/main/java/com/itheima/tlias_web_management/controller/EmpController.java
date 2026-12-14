@@ -6,6 +6,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Slf4j
 @RestController
 @RequestMapping("/emps")
@@ -25,6 +27,13 @@ public class EmpController {
     public Result save(@RequestBody Emp emp) {
         log.info("新增员工：{}", emp);
         empService.save(emp);
+        return Result.success();
+    }
+
+    @DeleteMapping
+    public Result delete(@RequestParam List<Integer> ids) {
+        log.info("删除员工：{}", ids);
+        empService.delete(ids);
         return Result.success();
     }
 }

@@ -8,4 +8,6 @@ import java.util.List;
 @Mapper
 public interface EmpExprMapper {
     void insertBatch(List<EmpExpr> empExprList);
+
+    void deleteByEmpIds(List<Integer> empIds);
 }
