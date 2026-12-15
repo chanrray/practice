@@ -17,7 +17,7 @@ public class DeptController {
     private DeptService deptService;
 
     @GetMapping
-    public Result list() {
+    public Result findAll() {
         log.info("查询全部部门");
         List<Dept> deptList = deptService.findAll();
         return Result.success(deptList);

@@ -2,6 +2,7 @@ package com.itheima.tlias_web_management.integration.oss;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+import software.amazon.awssdk.core.exception.SdkClientException;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.*;
@@ -20,7 +21,12 @@ public class OssS3Operator {
                 .bucket(properties.getBucketName())
                 .key(objectKey)
                 .build();
-        s3Client.putObject(request, RequestBody.fromBytes(bytes));
+        //SdkClientException（客户端问题）和 S3Exception（服务端问题），也可捕获共同父类 SdkException
+        try {
+            s3Client.putObject(request, RequestBody.fromBytes(bytes));
+        } catch (S3Exception | SdkClientException e) {
+            throw new OssS3Exception("上传对象失败: " + objectKey, e);
+        }
 
         return String.format("%s/%s/%s",
                 properties.getEndpoint(),
@@ -37,7 +43,7 @@ public class OssS3Operator {
              ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
             resp.transferTo(bos);
             return bos.toByteArray();
-        } catch (IOException | S3Exception e) {
+        } catch (IOException | S3Exception | SdkClientException e) {
             throw new OssS3Exception("下载对象失败: " + objectKey, e);
         }
     }
@@ -47,7 +53,11 @@ public class OssS3Operator {
                 .bucket(properties.getBucketName())
                 .key(objectKey)
                 .build();
-        s3Client.deleteObject(request);
+        try {
+            s3Client.deleteObject(request);
+        } catch (S3Exception e) {
+            throw new OssS3Exception("删除对象失败: " + objectKey, e);
+        }
     }
 
     public boolean exists(String objectKey) {
@@ -61,6 +71,7 @@ public class OssS3Operator {
         } catch (NoSuchKeyException e) {
             return false;
         } catch (S3Exception e) {
+            //兼容性问题：HEAD 请求无响应体、SDK 可能只给 404 而不抛 NoSuchKeyException情况
             if (e.statusCode() == 404) {
                 return false;
             }

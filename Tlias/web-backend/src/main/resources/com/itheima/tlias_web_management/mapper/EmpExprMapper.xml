@@ -17,4 +17,9 @@
             #{EmpId}
         </foreach>
     </delete>
+    <select id="getByEmpId" resultType="com.itheima.tlias_web_management.pojo.EmpExpr">
+        SELECT *
+        FROM emp_expr
+        WHERE emp_id = #{empId};
+    </select>
 </mapper>

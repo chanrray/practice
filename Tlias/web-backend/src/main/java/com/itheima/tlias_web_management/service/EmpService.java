@@ -7,9 +7,13 @@ import com.itheima.tlias_web_management.pojo.PageResult;
 import java.util.List;
 
 public interface EmpService {
-    PageResult<Emp> page(EmpQueryParam empQueryParam);
+    PageResult<Emp> pageList(EmpQueryParam empQueryParam);
 
-    void save(Emp emp);
+    void add(Emp emp);
 
     void delete(List<Integer> ids);
+
+    Emp getById(Integer id);
+
+    void update(Emp emp);
 }
