@@ -1,0 +1,37 @@
+name: web-backend
+isActivate: true
+cronTrigger:
+  timezone: Asia/Hong_Kong
+stages:
+- name: Source Code
+  steps:
+  - type: scm
+    repository: http://192.168.3.51:8000/root/tlias-backend.git
+    branch: master
+    gitUser: gitlab:root
+    webhook: true
+- name: package
+  steps:
+  - type: task
+    image: 192.168.3.51:9999/it/maven:3.9-17-custom
+    alias: maven
+    shellScript: mvn clean deploy
+    env:
+    - NEXUS_USER=
+    - NEXUS_PASS=
+- name: build
+  steps:
+  - type: build
+    buildPath: .
+    dockerFilePath: ./Dockerfile
+    targetImage: 192.168.3.51:9999/app/web-backend:latest
+    push: true
+- name: deploy
+  steps:
+  - type: upgradeService
+    imageTag: 192.168.3.51:9999/app/web-backend:latest
+    serviceSelector:
+      service: web-backend
+    batchSize: 1
+    interval: 2
+    startFirst: true
