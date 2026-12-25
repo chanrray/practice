@@ -1,6 +1,9 @@
 package com.itheima.tlias_web_management.controller;
 
 import com.itheima.tlias_web_management.pojo.*;
+import com.itheima.tlias_web_management.pojo.teacher.Emp;
+import com.itheima.tlias_web_management.pojo.teacher.EmpQueryParam;
+import com.itheima.tlias_web_management.pojo.teacher.EmpSimple;
 import com.itheima.tlias_web_management.service.EmpService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,7 +23,15 @@ public class EmpController {
     public Result pageList(EmpQueryParam empQueryParam) {
         log.info("分页查询员工：{}", empQueryParam);
         PageResult<Emp> pageResult = empService.pageList(empQueryParam);
+        //没有排除empExprList字段，可自写注解，注意循环路径匹配
         return Result.success(pageResult);
+    }
+
+    @GetMapping("/list")
+    public Result getAllEmp() {
+        log.info("查询全部员工");
+        List<EmpSimple> empList = empService.getAllEmp();
+        return Result.success(empList);
     }
 
     @PostMapping
@@ -41,6 +52,7 @@ public class EmpController {
     public Result getById(@PathVariable Integer id) {
         log.info("根据ID查询员工：{}", id);
         Emp emp = empService.getById(id);
+        //没有排除deptName字段，empExprList可能为空不适用NON_NULL注解
         return Result.success(emp);
     }
 

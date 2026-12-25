@@ -1,6 +1,6 @@
 package com.itheima.tlias_web_management.controller;
 
-import com.itheima.tlias_web_management.pojo.Dept;
+import com.itheima.tlias_web_management.pojo.teacher.Dept;
 import com.itheima.tlias_web_management.pojo.Result;
 import com.itheima.tlias_web_management.service.DeptService;
 import lombok.extern.slf4j.Slf4j;
@@ -33,8 +33,11 @@ public class DeptController {
     @DeleteMapping
     public Result delete(Integer id) {
         log.info("根据ID删除部门：{}", id);
-        deptService.deleteById(id);
-        return Result.success();
+        if (deptService.deleteById(id)) {
+            return Result.success();
+        } else {
+            return Result.error("对不起，当前部门下有员工，不能直接删除！");
+        }
     }
 
     @PostMapping

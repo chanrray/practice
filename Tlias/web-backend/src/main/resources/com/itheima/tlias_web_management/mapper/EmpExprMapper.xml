@@ -17,7 +17,8 @@
             #{EmpId}
         </foreach>
     </delete>
-    <select id="getByEmpId" resultType="com.itheima.tlias_web_management.pojo.EmpExpr">
+    <!--教程在empMapper中内联查询并使用resultMap自定义column封装，此处分开查询-->
+    <select id="getByEmpId" resultType="com.itheima.tlias_web_management.pojo.teacher.EmpExpr">
         SELECT *
         FROM emp_expr
         WHERE emp_id = #{empId};

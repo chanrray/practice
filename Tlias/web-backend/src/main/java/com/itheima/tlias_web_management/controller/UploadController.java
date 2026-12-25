@@ -23,7 +23,7 @@ public class UploadController {
         String fileName = file.getOriginalFilename();
         log.info("文件上传：{}", fileName);
         String extensionName = Objects.requireNonNull(fileName).substring(fileName.lastIndexOf("."));
-        //未检查图片后缀名格式
+        //未检查后缀名为图片格式
         String newFileName = UUID.randomUUID().toString() + extensionName;
         String url = ossS3Operator.upload(file.getBytes(), newFileName);
         return Result.success(url);

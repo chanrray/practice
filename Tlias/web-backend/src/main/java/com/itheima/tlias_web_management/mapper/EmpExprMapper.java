@@ -1,6 +1,6 @@
 package com.itheima.tlias_web_management.mapper;
 
-import com.itheima.tlias_web_management.pojo.EmpExpr;
+import com.itheima.tlias_web_management.pojo.teacher.EmpExpr;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

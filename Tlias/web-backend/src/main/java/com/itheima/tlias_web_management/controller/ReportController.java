@@ -1,6 +1,6 @@
 package com.itheima.tlias_web_management.controller;
 
-import com.itheima.tlias_web_management.pojo.JobOption;
+import com.itheima.tlias_web_management.pojo.report.JobOption;
 import com.itheima.tlias_web_management.pojo.Result;
 import com.itheima.tlias_web_management.service.ReportService;
 import lombok.extern.slf4j.Slf4j;

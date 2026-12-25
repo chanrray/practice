@@ -1,6 +1,6 @@
 package com.itheima.tlias_web_management.mapper;
 
-import com.itheima.tlias_web_management.pojo.EmpOperateLog;
+import com.itheima.tlias_web_management.pojo.teacher.EmpOperateLog;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 

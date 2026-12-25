@@ -1,8 +1,9 @@
 package com.itheima.tlias_web_management.service;
 
-import com.itheima.tlias_web_management.pojo.Emp;
-import com.itheima.tlias_web_management.pojo.EmpQueryParam;
+import com.itheima.tlias_web_management.pojo.teacher.Emp;
+import com.itheima.tlias_web_management.pojo.teacher.EmpQueryParam;
 import com.itheima.tlias_web_management.pojo.PageResult;
+import com.itheima.tlias_web_management.pojo.teacher.EmpSimple;
 
 import java.util.List;
 
@@ -16,4 +17,6 @@ public interface EmpService {
     Emp getById(Integer id);
 
     void update(Emp emp);
+
+    List<EmpSimple> getAllEmp();
 }

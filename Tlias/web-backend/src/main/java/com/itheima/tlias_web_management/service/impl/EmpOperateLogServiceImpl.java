@@ -1,7 +1,7 @@
 package com.itheima.tlias_web_management.service.impl;
 
 import com.itheima.tlias_web_management.mapper.EmpOperateLogMapper;
-import com.itheima.tlias_web_management.pojo.EmpOperateLog;
+import com.itheima.tlias_web_management.pojo.teacher.EmpOperateLog;
 import com.itheima.tlias_web_management.service.EmpOperateLogService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

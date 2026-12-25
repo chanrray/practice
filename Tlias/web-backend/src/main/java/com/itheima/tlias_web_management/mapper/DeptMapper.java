@@ -1,6 +1,6 @@
 package com.itheima.tlias_web_management.mapper;
 
-import com.itheima.tlias_web_management.pojo.Dept;
+import com.itheima.tlias_web_management.pojo.teacher.Dept;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;

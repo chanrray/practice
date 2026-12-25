@@ -4,7 +4,8 @@ import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.itheima.tlias_web_management.mapper.EmpExprMapper;
 import com.itheima.tlias_web_management.mapper.EmpMapper;
-import com.itheima.tlias_web_management.pojo.*;
+import com.itheima.tlias_web_management.pojo.teacher.*;
+import com.itheima.tlias_web_management.pojo.PageResult;
 import com.itheima.tlias_web_management.service.EmpOperateLogService;
 import com.itheima.tlias_web_management.service.EmpService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +30,7 @@ public class EmpServiceImpl implements EmpService {
     public PageResult<Emp> pageList(EmpQueryParam empQueryParam) {
         PageHelper.startPage(empQueryParam.getPage(), empQueryParam.getPageSize());
         //1.定义的sql语句结尾不能有分号; 2.仅能对紧跟在其后的第一个查询语句进行分页处理 3.在紧跟查询前提下自动清除分页参数
-        List<Emp> empList = empMapper.pageList(empQueryParam);
+        List<Emp> empList = empMapper.getByFilter(empQueryParam);
         Page<Emp> p = (Page<Emp>) empList;
         return new PageResult<>(p.getTotal(), p.getResult());
     }
@@ -89,5 +90,11 @@ public class EmpServiceImpl implements EmpService {
             empExprList.forEach(empExpr -> empExpr.setEmpId(empId));
             empExprMapper.insertBatch(empExprList);
         }
+    }
+
+    @Override
+    public List<EmpSimple> getAllEmp() {
+        List<EmpSimple> empList = empMapper.getAllEmp();
+        return empList;
     }
 }

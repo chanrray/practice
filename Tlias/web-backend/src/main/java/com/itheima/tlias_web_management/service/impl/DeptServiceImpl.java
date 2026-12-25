@@ -1,7 +1,9 @@
 package com.itheima.tlias_web_management.service.impl;
 
 import com.itheima.tlias_web_management.mapper.DeptMapper;
-import com.itheima.tlias_web_management.pojo.Dept;
+import com.itheima.tlias_web_management.mapper.EmpMapper;
+import com.itheima.tlias_web_management.pojo.teacher.Dept;
+import com.itheima.tlias_web_management.pojo.teacher.Emp;
 import com.itheima.tlias_web_management.service.DeptService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,6 +15,8 @@ import java.util.List;
 public class DeptServiceImpl implements DeptService {
     @Autowired
     private DeptMapper deptMapper;
+    @Autowired
+    private EmpMapper empMapper;
 
     @Override
     public List<Dept> findAll() {
@@ -25,8 +29,15 @@ public class DeptServiceImpl implements DeptService {
     }
 
     @Override
-    public void deleteById(Integer id) {
-        deptMapper.deleteById(id);
+    public boolean deleteById(Integer id) {
+        List<Emp> empList = empMapper.getEmpByDeptId(id);
+        if (!empList.isEmpty()) {
+            deptMapper.deleteById(id);
+            return true;
+        } else {
+            return false;
+        }
+
     }
 
     @Override

@@ -1,7 +1,7 @@
 package com.itheima.tlias_web_management.service.impl;
 
 import com.itheima.tlias_web_management.mapper.EmpMapper;
-import com.itheima.tlias_web_management.pojo.JobOption;
+import com.itheima.tlias_web_management.pojo.report.JobOption;
 import com.itheima.tlias_web_management.service.ReportService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

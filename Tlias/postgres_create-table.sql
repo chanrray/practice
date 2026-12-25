@@ -132,8 +132,8 @@ CREATE TABLE clazz (
     name        varchar(30)  NOT NULL UNIQUE,
     room        varchar(20),
     begin_date  date         NOT NULL,
-		end_date    date         NOT NULL,
-		master_id   integer      CHECK (master_id > 0),
+    end_date    date         NOT NULL,
+    master_id   integer      CHECK (master_id > 0),
     subject     smallint     NOT NULL CHECK (subject IN (1, 2, 3, 4, 5, 6)),
     create_time timestamp,
     update_time timestamp
