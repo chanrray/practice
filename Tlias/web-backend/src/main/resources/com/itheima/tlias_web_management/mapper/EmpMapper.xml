@@ -79,7 +79,7 @@
                 update_time = #{updateTime},
             </if>
         </set>
-        WHERE id = #{id}
+        WHERE id = #{id};
     </update>
     <!--可以建职位表，为了演示sql case用法以及List里放map用法-->
     <select id="getEmpJobData" resultType="java.util.Map">
@@ -98,8 +98,7 @@
         GROUP BY gender;
     </select>
     <select id="getAllEmp" resultType="com.itheima.tlias_web_management.pojo.teacher.EmpSimple">
-        SELECT id, username, password, entry_date, gender, phone, image, job, salary, dept_id,
-            create_time, update_time
+        SELECT *
         FROM emp;
     </select>
     <select id="getEmpByDeptId" resultType="com.itheima.tlias_web_management.pojo.teacher.Emp">

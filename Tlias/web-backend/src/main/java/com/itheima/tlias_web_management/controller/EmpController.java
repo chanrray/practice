@@ -27,13 +27,6 @@ public class EmpController {
         return Result.success(pageResult);
     }
 
-    @GetMapping("/list")
-    public Result getAllEmp() {
-        log.info("查询全部员工");
-        List<EmpSimple> empList = empService.getAllEmp();
-        return Result.success(empList);
-    }
-
     @PostMapping
     public Result add(@RequestBody Emp emp) {
         log.info("新增员工：{}", emp);
@@ -61,5 +54,12 @@ public class EmpController {
         log.info("修改员工信息：{}", emp);
         empService.update(emp);
         return Result.success();
+    }
+
+    @GetMapping("/list")
+    public Result getAllEmp() {
+        log.info("查询全部员工");
+        List<EmpSimple> empList = empService.getAllEmp();
+        return Result.success(empList);
     }
 }

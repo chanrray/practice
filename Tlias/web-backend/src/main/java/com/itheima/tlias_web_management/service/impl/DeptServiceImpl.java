@@ -31,13 +31,12 @@ public class DeptServiceImpl implements DeptService {
     @Override
     public boolean deleteById(Integer id) {
         List<Emp> empList = empMapper.getEmpByDeptId(id);
-        if (!empList.isEmpty()) {
+        if (empList.isEmpty()) {
             deptMapper.deleteById(id);
             return true;
         } else {
             return false;
         }
-
     }
 
     @Override

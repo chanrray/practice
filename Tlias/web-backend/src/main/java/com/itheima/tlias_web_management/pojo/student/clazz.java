@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Data
-public class clazz {
+public class Clazz {
     private Integer id;
     private String name;
     private String room;
